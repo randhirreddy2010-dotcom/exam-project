@@ -1,0 +1,43 @@
+import random
+secret = random.randint(1,50)
+print("I'm thinking of a number between 1-50, can u guess it?")
+Lives = 5
+while Lives > 0:
+    guess = int(input("Enter ur guess:"))
+    if guess == secret:
+        print("You got that right! You won!")
+        break
+    else:
+        Lives -= 1
+        diff = abs(secret - guess)
+    
+        if diff <= 3:
+
+         hint = "🔥hot"
+
+        elif diff <= 7:
+
+         hint = "🌡️ warm"
+
+        elif diff <= 15:
+
+         hint = "🧊cold"
+
+        else:
+
+         hint = "🥶ice cold"
+
+        print(f"Wrong! you are{hint}.")
+
+        print("Lives ", end="")
+
+        for i in range(Lives):
+
+         print("💓", end="")
+
+        print()
+
+if Lives == 0:
+
+ print(f"\nGame Over")
+
